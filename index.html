@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine, Keshav?</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="page">
+      <section id="ask" class="screen active" aria-labelledby="title">
+        <div class="card">
+          <p class="subtitle">A tiny, pastel confession</p>
+          <h1 id="title">Keshav, will you be my Valentine?</h1>
+          <p class="note">
+            You know you want to. But hey, you can still pretend to think about it.
+          </p>
+          <div class="button-row" aria-live="polite">
+            <button id="yesBtn" class="btn btn-yes">Yes, absolutely</button>
+            <button id="noBtn" class="btn btn-no">Nope</button>
+          </div>
+          <p id="noMessage" class="no-message" role="status" aria-live="polite"></p>
+          <p id="easterEgg" class="easter-egg" aria-live="polite"></p>
+        </div>
+        <div class="floating-hearts" id="hearts" role="button" tabindex="0" aria-label="Tap for a secret message">
+          <span>❤</span><span>♡</span><span>❤</span><span>♡</span><span>❤</span>
+        </div>
+      </section>
+
+      <section id="celebrate" class="screen" aria-labelledby="celebrate-title">
+        <div class="card celebrate-card">
+          <p class="subtitle">A soft little celebration</p>
+          <h2 id="celebrate-title">Yay! You said yes, Keshav.</h2>
+          <p class="note">
+            Here’s to the sweetest Valentine. Let’s open the love letters next.
+          </p>
+          <div class="countdown" aria-live="polite">
+            <span class="countdown-label">Countdown to Valentine’s Day</span>
+            <span id="countdownValue" class="countdown-value">Loading...</span>
+          </div>
+          <button id="lettersLink" class="letter-link">
+            Click here for the love letters
+          </button>
+          <div class="confetti" aria-hidden="true">
+            <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="letters" class="screen" aria-labelledby="letters-title">
+        <header class="letters-header">
+          <h2 id="letters-title">Love Letters for Keshav</h2>
+          <p class="note">Pick a postcard to open a letter.</p>
+        </header>
+
+        <div class="postcards">
+          <button class="postcard" data-letter="0" aria-label="Open letter one">
+            <span class="stamp">To: Keshav</span>
+            <span class="postcard-title">Sunrise Promise</span>
+            <span class="postcard-foot">Click to read</span>
+          </button>
+          <button class="postcard" data-letter="1" aria-label="Open letter two">
+            <span class="stamp">To: Keshav</span>
+            <span class="postcard-title">Coffee &amp; Calm</span>
+            <span class="postcard-foot">Click to read</span>
+          </button>
+          <button class="postcard" data-letter="2" aria-label="Open letter three">
+            <span class="stamp">To: Keshav</span>
+            <span class="postcard-title">The Softest Yes</span>
+            <span class="postcard-foot">Click to read</span>
+          </button>
+          <button class="postcard" data-letter="3" aria-label="Open letter four">
+            <span class="stamp">To: Keshav</span>
+            <span class="postcard-title">Forever My Favorite</span>
+            <span class="postcard-foot">Click to read</span>
+          </button>
+        </div>
+
+        <section class="extras">
+          <div class="extra-card">
+            <h3>Reasons I Love You</h3>
+            <ul class="reasons">
+              <li>Your calm makes everything feel lighter.</li>
+              <li>You make ordinary days feel special.</li>
+              <li>You love me gently and truly.</li>
+              <li>You show up, always.</li>
+              <li>You are my safe place.</li>
+              <li>You make me feel seen.</li>
+            </ul>
+          </div>
+
+          <div class="extra-card">
+            <h3>Our Moments</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <p>That first smile that felt like home.</p>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <p>Shared ice cream and sweet kisses.</p>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <p>Choosing each other, again and again.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="extra-card">
+            <h3>Fortune Cookie</h3>
+            <p id="fortuneText" class="fortune">Click to reveal a sweet line.</p>
+            <button id="fortuneBtn" class="btn btn-yes">Open fortune</button>
+          </div>
+
+          <div class="extra-card">
+            <h3>Love Coupons</h3>
+            <div class="coupons">
+              <div class="coupon">Movie night of your choice</div>
+              <div class="coupon">Unlimited hugs (no expiry)</div>
+              <div class="coupon">Favorite meal date</div>
+              <div class="coupon">A long walk + ice cream</div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal" id="letterModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button class="modal-close" id="closeModal" aria-label="Close letter">×</button>
+        <div class="modal-body">
+          <img id="letterImage" class="letter-image" alt="Love memory" />
+          <div>
+            <h3 id="letterTitle"></h3>
+            <p id="letterText"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
